@@ -113,3 +113,14 @@ visibility: "public"
 - `references/video-role-swap.md` — 视频一比一换角色复刻方法论。
 - `references/pitfalls.md` — 常见误区、版权红线、自检清单、FAQ。
 - `scripts/video_prep.py` — 视频预处理：抽帧 + 抽音轨 + 读元数据。
+- `universal.md` — 跨平台超级提示词：任何对话型 AI 粘贴即用（ChatGPT/Gemini/Kimi/豆包等）。
+- `INSTALL.md` — 多平台安装与使用说明（WorkBuddy/Claude Code/Cursor/Coze/Dify 等）。
+- `platform-adapters/cursor.md` — Cursor 规则文件（.cursorrules 适配）。
+- `platform-adapters/coze-dify.md` — Coze/Dify 工作流拆解方案。
+
+## 跨平台使用
+
+本 skill 的核心方法论（`references/` 目录）是纯 Markdown，平台无关。若用户想在**其他 Agent 平台**使用：
+
+- 纯对话平台（ChatGPT/Gemini/Kimi/豆包等）：让用户把 `universal.md` 里的【超级提示词】整段粘贴即可，无需安装。
+- Claude Code / Cursor / Coze / Dify 等：指引用户阅读 `INSTALL.md` 对应章节。
