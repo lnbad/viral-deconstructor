@@ -79,8 +79,37 @@ visibility: "public"
 - 本机可用 Ollama（`http://127.0.0.1:11434`）试跑文本配方；视频可用即梦 seedance 按分镜脚本生成。
 - 相似度不足时，定位偏差维度（钩子不够狠？节奏太慢？），回到步骤 3 修正配方后重试。
 
-## 资源
+## 模块路由
 
-- `references/dimensions.md` — 文本与视频管线的完整拆解维度表与相似度评分标准。
-- `references/prompt_templates.md` — 逆向拆解系统提示词、配方报告模板、参数化模板、分镜脚本模板。
-- `scripts/video_prep.py` — 视频预处理：抽帧 + 抽音轨 + 读元数据，输出 manifest.json。
+拆解时按需加载对应模块，不一次加载全部：
+
+| 场景 | 加载模块 |
+|---|---|
+| 拆文本/文案/标题/脚本 | `references/dimensions.md` + `references/text-playbook.md` + `references/platforms.md` + 对应 `references/platforms/<平台>.md` |
+| 拆视频/分镜/运镜/节奏 | `references/dimensions.md` + `references/video-playbook.md` + `references/platforms.md` + 对应 `references/platforms/<平台>.md` |
+| 复现生成（AI 视频） | `references/ai-video-prompts.md` |
+| 逆向 prompt / 复刻 Agent | `references/prompt-reverse-engineering.md` |
+| 产出报告/模板 | `references/prompt_templates.md` |
+| 参考完整拆解示范 | `references/case-studies.md` |
+| 复现验证 / A/B / 迭代 | `references/verification.md` |
+| 视频预处理 | 运行 `scripts/video_prep.py` |
+| 视频换角色复刻 | `references/video-role-swap.md` |
+| 拆具体垂类（带货/口播/剧情等） | `references/genres.md` |
+| 避坑/自查/FAQ | `references/pitfalls.md` |
+
+### 模块清单
+
+- `references/dimensions.md` — 拆解维度表与相似度评分标准。
+- `references/text-playbook.md` — 文本深度手册：钩子/结构/人设/节奏/情绪/CTA/标题公式库。
+- `references/video-playbook.md` — 视频深度手册：景别/构图/运镜/剪辑/转场/情绪/分镜方法论。
+- `references/ai-video-prompts.md` — AI 视频提示词库：景别/运镜/风格词汇与分镜转提示词。
+- `references/prompt-reverse-engineering.md` — 提示词逆向方法论：六步骤与线索清单。
+- `references/platforms.md` — 平台速查总纲：6 平台调性/钩子/结构速查表。
+- `references/platforms/` — 平台深度手册：redbook / douyin / wechat / zhihu / bilibili / weibo 各自独立手册。
+- `references/case-studies.md` — 完整拆解案例示范。
+- `references/verification.md` — 复现验证与 A/B 方法论。
+- `references/prompt_templates.md` — 报告/模板/分镜/prompt 模板库。
+- `references/genres.md` — 垂类场景库：带货/口播/剧情/知识科普/情感/职场。
+- `references/video-role-swap.md` — 视频一比一换角色复刻方法论。
+- `references/pitfalls.md` — 常见误区、版权红线、自检清单、FAQ。
+- `scripts/video_prep.py` — 视频预处理：抽帧 + 抽音轨 + 读元数据。

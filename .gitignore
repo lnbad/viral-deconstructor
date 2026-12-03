@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 视频预处理产物
+.viral_deconstruct/
+*.manifest.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
